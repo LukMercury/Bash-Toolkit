@@ -234,6 +234,7 @@ sudo apt install -y mesa-vulkan-drivers:i386
 sudo apt install -y --install-recommends winehq-stable
 sudo apt install -y steam
 sudo apt install -y gamescope
+sudo apt install -y lutris
 
 # Protontricks
 bash -c 'python3 -m pip install protontricks'
