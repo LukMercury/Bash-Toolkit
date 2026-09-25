@@ -273,7 +273,6 @@ sudo apt install --user -y gnome-software-plugin-flatpak
 flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
 flatpak install --user -y flathub com.leinardi.gkraken
 flatpak run com.leinardi.gkraken --add-udev-rule
-flatpak install --user -y flathub net.shadps4.shadPS4
 flatpak install --user -y teamspeak
 flatpak install --user -y flathub org.gnome.gitlab.somas.Apostrophe
 flatpak install --user -y planner
