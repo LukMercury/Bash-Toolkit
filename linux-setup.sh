@@ -100,7 +100,7 @@ wget -nc https://dl.winehq.org/wine-builds/winehq.key -O- | sudo apt-key add -
 sudo apt-add-repository -y "deb https://dl.winehq.org/wine-builds/ubuntu/ $UBUNTU_CODENAME main"
 
 # REPOSITORIES/Mesa
-sudo add-apt-repository -y ppa:kisak/kisak-mesa
+# sudo add-apt-repository -y ppa:kisak/kisak-mesa
 
 # REPOSITORIES/webupd8
 sudo add-apt-repository -y ppa:nilarimogard/webupd8
