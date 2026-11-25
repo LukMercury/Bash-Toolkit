@@ -246,6 +246,29 @@ sudo apt install -y libxcb-xinerama0
 sudo bash -c 'echo "SUBSYSTEM==\"usb\", ATTRS{idVendor}==\"0fd9\", TAG+=\"uaccess\"" > /etc/udev/rules.d/70-streamdeck.rules'
 pip3 install streamdeck-ui --user
 
+# Flydigi Vader 5 and dock
+echo "Writing Flydigi udev rules..."
+sudo tee /etc/udev/rules.d/99-flydigi.rules > /dev/null << 'EOF'
+# Flydigi CD2 Charging Dock (WebHID / Space Station permissions)
+KERNEL=="hidraw*", ATTRS{idVendor}=="37d7", ATTRS{idProduct}=="6001", MODE="0666", TAG+="uaccess"
+
+# Flydigi Vader 5 Pro 2.4GHz Dongle (WebHID / Space Station permissions)
+KERNEL=="hidraw*", ATTRS{idVendor}=="37d7", ATTRS{idProduct}=="2401", MODE="0666", TAG+="uaccess"
+
+# Bind Flydigi Vader 5 Pro 2.4GHz Dongle to Linux xpad gamepad driver
+ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="37d7", ATTR{idProduct}=="2401", RUN+="/sbin/modprobe xpad", RUN+="/bin/sh -c 'echo 37d7 2401 > /sys/bus/usb/drivers/xpad/new_id'"
+EOF
+
+echo "Reloading udev rules..."
+sudo udevadm control --reload-rules
+sudo udevadm trigger
+
+echo "Loading xpad module and registering 37d7:2401..."
+sudo modprobe xpad
+if ! echo "37d7 2401" | sudo tee /sys/bus/usb/drivers/xpad/new_id > /dev/null 2>&1; then
+    echo "Note: 37d7:2401 is already registered in xpad."
+fi
+
 # INSTALL/apt/gnome or kde
 if [ "$X_VERSION" == "g" ]; then
     sudo apt install -y gnome-tweaks
