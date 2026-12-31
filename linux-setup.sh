@@ -298,8 +298,7 @@ flatpak install --user -y flathub com.leinardi.gkraken
 flatpak run com.leinardi.gkraken --add-udev-rule
 flatpak install --user -y teamspeak
 flatpak install --user -y flathub org.gnome.gitlab.somas.Apostrophe
-flatpak install --user -y planner
-flatpak install --user -y flathub com.axosoft.GitKraken
+flatpak install --user -y io.github.tntwise.REAL-Video-Enhancer
 flatpak install --user -y com.github.IsmaelMartinez.teams_for_linux
 
 # INSTALL/Download
